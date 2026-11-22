@@ -1,88 +1,34 @@
-# Unity 2022.3.22f1 手动汉化步骤
+# Unity 2022.3.22f1 安装与汉化(VRChat 工具链)
 
-## 适用场景
+VRChat 官方要求精确版本 **Unity `2022.3.22f1`(国际版 f1)**,Unity 6 不受支持。本仓库是一套从零开始的完整流程:获取**官方原版**安装包 → 安装 → 简体中文汉化 → VRChat 工具链(VRC SDK / ALCOM / MCP for Unity)。
 
-本文适用于以下情况：
+> 🇨🇳 中国网络环境特别适配:官方 CDN 会对中国 IP 返回 302 重定向,把 `2022.3.22f1` **偷梁换柱**为 `2022.3.22f1c1` 定制版(签名者是"优三缔科技(上海)",不是 Unity Technologies SF)。VRChat SDK / VCC 会拒绝 c1 版本。本仓库的流程已实测绕过。
 
-- Unity Editor 版本为 `2022.3.22f1`。
-- 编辑器是通过离线安装包安装，或手动添加到 Unity Hub。
-- Unity Hub 的“管理”菜单中没有“添加模块”。
-- 需要手动安装简体中文编辑器语言文件。
+## 文档导航
 
-## 一、确认实际编辑器目录
+| 文档 | 内容 |
+|---|---|
+| [docs/01-install.md](docs/01-install.md) | 版本审查方法、官方 f1 获取(302 绕过)、静默安装的坑与 7z 解压方案、Unity Hub 安装 |
+| [docs/02-localize.md](docs/02-localize.md) | 手动汉化步骤 + 一键自动化脚本(`scripts/localize_unity.ps1`)、注册表语言键 |
+| [docs/03-vrchat-toolchain.md](docs/03-vrchat-toolchain.md) | VRC SDK 3.10.6 获取(中国镜像)、vpm-resolver、ALCOM、MCP for Unity 接入 |
+| [skill/SKILL.md](skill/SKILL.md) | AI Agent 可执行版(Claude Code / ZCode 等,复制到 `.agents/skills/` 即用) |
 
-先在 Unity Hub 的“安装”页面找到 `2022.3.22f1`，确认其可执行文件路径。
+## 快速开始
 
-当前电脑中的路径为：
+```powershell
+# 1. 安装官方版(见 docs/01-install.md,含 c1 审查)
+# 2. 一键汉化(自动探测编辑器、下载语言包、MD5 校验、部署、写语言偏好)
+powershell -ExecutionPolicy Bypass -File scripts/localize_unity.ps1
+# 3. VRChat 工具链(见 docs/03-vrchat-toolchain.md)
+```
 
-`D:\Unity 2022.3.22f1\Editor\Unity.exe`
+## 实测关键结论(2026-11)
 
-因此编辑器数据目录为：
+- `download.unity3d.com` 对中国 IP 302 到 `download.unitychina.cn`,同一路径返回 **f1c1 定制构建**(大小 2,829,747,392 B),而官方 f1 为 **2,812,392,448 B**——以官方 release API 的 `integrity`(MD5 `4b5bcea63f3de8377e69d127d3ce4c1d`)做金标准校验
+- NSIS 安装器 `/S` 静默模式在部分环境**整体失效**(目录 0 字节):用 `7z x` 直接解压安装包即可,文件与安装器装出的完全一致
+- 编辑器语言偏好可注册表预设:`HKCU\Software\Unity Technologies\Unity Editor 5.x` 键 `kApplicationLanguage`(REG_SZ,值 `zh-hans`,BCP-47 小写)
+- 语言包 CDN(`new-translate.unity3d.jp`)国内直连偶发 SSL 失败,重试或走代理即可
 
-`D:\Unity 2022.3.22f1\Editor\Data`
+## 许可证
 
-多个 Unity 版本的目录彼此独立，语言文件必须放到实际启动的那个版本中。
-
-## 二、下载简体中文语言文件
-
-Unity `2022.3` 系列简体中文语言文件地址：
-
-<https://new-translate.unity3d.jp/v1/live/54/2022.3/zh-hans>
-
-下载后将文件命名为：
-
-`zh-hans.po`
-
-该接口按 `2022.3` 主版本提供语言内容，并不是只针对某一个补丁版本。
-
-## 三、安装语言文件
-
-进入编辑器数据目录：
-
-`D:\Unity 2022.3.22f1\Editor\Data`
-
-在其中确认或创建 `Localization` 文件夹，最终文件位置应为：
-
-`D:\Unity 2022.3.22f1\Editor\Data\Localization\zh-hans.po`
-
-安装前应完全关闭 Unity Editor，避免编辑器正在读取语言资源。
-
-## 四、在 Unity Editor 中启用中文
-
-复制语言文件只代表“已安装”，不会自动将界面从英文切换为中文。
-
-1. 使用 `2022.3.22f1` 打开任意项目。
-2. 进入 `Edit → Preferences → Languages`。
-3. 如果存在 `Editor Language (Experimental)` 选项，先将其启用。
-4. 在语言下拉列表中选择 `Chinese (Simplified)`。
-5. 完全关闭 Unity Editor，然后重新启动。
-
-Unity Hub 的显示语言与 Unity Editor 的显示语言相互独立，修改 Hub 语言不会自动修改编辑器语言。
-
-## 五、验证安装
-
-重新启动后检查以下项目：
-
-- 菜单栏和 Inspector 是否显示中文。
-- 当前启动版本是否确实为 `2022.3.22f1`。
-- `Localization` 目录中的文件名是否为 `zh-hans.po`，而不是带有 `.txt` 等隐藏扩展名。
-- 如果语言列表没有简体中文，确认文件没有放到其他 Unity 版本的目录中。
-
-## 六、异常与回退
-
-手动语言文件可能存在翻译字符串与特定补丁版本不完全匹配的情况。如果切换中文后出现 Inspector 内容缺失、格式化异常或 FBX 导入面板持续报错，应先切回 English 并重启编辑器。
-
-需要彻底回退时：
-
-1. 关闭 Unity Editor。
-2. 将 `zh-hans.po` 移出 `Localization` 目录，或改名保存为备份。
-3. 重新启动 Unity Editor。
-
-回退操作不会修改项目资产，但操作前仍建议备份语言文件。
-
-## 当前电脑的安装状态
-
-- 编辑器版本：`2022.3.22f1`
-- 语言文件位置：`D:\Unity 2022.3.22f1\Editor\Data\Localization\zh-hans.po`
-- 语言文件大小：`2,388,191` 字节
-- 当前仍需在 Unity Editor 的 Preferences 中主动选择简体中文
+Unity Personal 免费许可证需要登录 Unity 账号(Hub 或编辑器内置登录),登录入口在 **Unity Hub**,不在编辑器弹窗。仓库内容(文档与脚本)按需自取。
