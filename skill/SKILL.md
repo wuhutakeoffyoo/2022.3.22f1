@@ -1,11 +1,13 @@
 ---
 name: unity-2022-3-22f1-cn
-description: 安装 VRChat 要求的官方 Unity 2022.3.22f1(f1 国际版)并完成简体中文汉化。只要用户提到装 Unity、VRChat 编辑器、Unity 汉化、中文界面、c1/f1 版本问题、下载被 302/偷换、或 VRChat 报版本不匹配——即使用户没说"2022.3.22f1"——都应加载本 skill。涵盖:中国 CDN 偷换审查、官方 f1 获取、安装(含静默失败替代方案)、汉化(po 部署 + 注册表)、VRChat 工具链。
+description: 安装 VRChat 稳定版所需的官方 Unity 2022.3.22f1(f1 国际版)并完成简体中文汉化。只要用户提到装 Unity、VRChat 编辑器、Unity 汉化、中文界面、c1/f1 版本问题、下载被 302/偷换、或 VRChat 报版本不匹配——即使用户没说"2022.3.22f1"——都应加载本 skill。涵盖:中国 CDN 偷换审查、官方 f1 获取、安装(含静默失败替代方案)、汉化(po 部署 + 注册表)、VRChat 工具链。
 ---
 
 # Unity 2022.3.22f1 官方版安装与汉化
 
-面向 AI Agent 的执行手册。VRChat 硬性要求 **Unity `2022.3.22f1` 国际版 f1**(Unity 6 不支持;`f1c1` 中国定制版会被 VRChat SDK/VCC 拒绝)。
+面向 AI Agent 的执行手册，仅适用于 VRChat 稳定版。请使用 **Unity `2022.3.22f1` 国际版 f1**；`f1c1` 中国定制版会被稳定版 VRChat SDK/VCC 拒绝。
+
+Unity `6000.0.67f1` 对应的 VRChat SDK 已开放公测，不在本指南的安装范围内。试用前请先备份工程，并参阅[官方迁移说明](https://vrc-beta-docs.netlify.app/sdk/upgrade/unity-6000/)。 如果用户明确要试公测，请按官方公测流程操作，不要套用本手册的安装步骤。
 
 ## 核心陷阱:中国 CDN 偷梁换柱(先审查,后使用)
 

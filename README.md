@@ -1,6 +1,8 @@
 # Unity 2022.3.22f1 安装与汉化(VRChat 工具链)
 
-VRChat 官方要求精确版本 **Unity `2022.3.22f1`(国际版 f1)**,Unity 6 不受支持。本仓库是一套从零开始的完整流程:获取**官方原版**安装包 → 安装 → 简体中文汉化 → VRChat 工具链(VRC SDK / ALCOM / MCP for Unity)。
+本指南适用于 VRChat 稳定版，使用 **Unity `2022.3.22f1`（国际版 f1）**。本仓库是一套从零开始的完整流程:获取**官方原版**安装包 → 安装 → 简体中文汉化 → VRChat 工具链(VRC SDK / ALCOM / MCP for Unity)。
+
+Unity `6000.0.67f1` 对应的 VRChat SDK 已开放公测，不在本指南的安装范围内。试用前请先备份工程，并参阅[官方迁移说明](https://vrc-beta-docs.netlify.app/sdk/upgrade/unity-6000/)。
 
 > 🇨🇳 中国网络环境特别适配:官方 CDN 会对中国 IP 返回 302 重定向,把 `2022.3.22f1` **偷梁换柱**为 `2022.3.22f1c1` 定制版(签名者是"优三缔科技(上海)",不是 Unity Technologies SF)。VRChat SDK / VCC 会拒绝 c1 版本。本仓库的流程已实测绕过。
 
