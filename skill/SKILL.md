@@ -1,6 +1,6 @@
 ---
 name: unity-2022-3-22f1-cn
-description: 安装 VRChat 稳定版所需的官方 Unity 2022.3.22f1(f1 国际版)并完成简体中文汉化。只要用户提到装 Unity、VRChat 编辑器、Unity 汉化、中文界面、c1/f1 版本问题、下载被 302/偷换、或 VRChat 报版本不匹配——即使用户没说"2022.3.22f1"——都应加载本 skill。涵盖:中国 CDN 偷换审查、官方 f1 获取、安装(含静默失败替代方案)、汉化(po 部署 + 注册表)、VRChat 工具链。
+description: 安装 VRChat 稳定版所需的官方 Unity 2022.3.22f1(f1 国际版)并完成简体中文汉化，附带 Windows 下的 ALCOM 安装与 Unity 编辑器识别。只要用户提到装 Unity、VRChat 编辑器、Unity 汉化、中文界面、c1/f1 版本问题、下载被 302/偷换、或 VRChat 报版本不匹配——即使用户没说"2022.3.22f1"——都应加载本 skill。涵盖:中国 CDN 偷换审查、官方 f1 获取、安装(含静默失败替代方案)、汉化(po 部署 + 注册表)、VRChat 工具链。
 ---
 
 # Unity 2022.3.22f1 官方版安装与汉化
@@ -72,9 +72,24 @@ powershell -ExecutionPolicy Bypass -File scripts/localize_unity.ps1
 2. 语言偏好:注册表 `HKCU\Software\Unity Technologies\Unity Editor 5.x` 键 `kApplicationLanguage`(REG_SZ,值 `zh-hans`——BCP-47 小写,不是 `zh-CN`)
 3. 重启编辑器即中文;备选 UI 路径:`Edit → Preferences → Languages → Chinese (Simplified)`
 
-## 流程四:VRChat 工具链
+## 流程四:安装 ALCOM（Windows，可选）
 
-详见 [../docs/03-vrchat-toolchain.md](../docs/03-vrchat-toolchain.md)。要点:VRC SDK 3.10.6 经 VRCD 镜像(`vpm.vrczh.org`)获取;ALCOM(`winget install anatawa12.ALCOM`)做包管理;AI 操控编辑器用 CoplayDev/unity-mcp(官方 com.unity.ai.assistant 需 Unity 6,不可用)。
+ALCOM 是 VRChat 项目与 VPM 包管理器，不是 Unity 编辑器，也不用卸载已有的 VCC。完整装机时可在 Unity 汉化后安装；如果用户只要 ALCOM，只执行本节，不重装 Unity。
+
+1. 在 PowerShell 查是否已有 ALCOM。如果已安装且能打开，跳过安装；WinGet 查不到时也先看开始菜单或用户现有的独立版，不要重复安装。
+
+   ```powershell
+   winget list --id anatawa12.ALCOM --exact
+   winget install --id anatawa12.ALCOM --exact --source winget
+   ```
+
+   没有 WinGet、源找不到包或下载失败时，从 [ALCOM 官方下载页](https://vrc-get.anatawa12.com/en/alcom/) 获取 Windows 安装包，选稳定版。不要为了安装 ALCOM 切换到 Unity 6 或预发布版本。
+2. 从开始菜单打开 ALCOM，完成首次设置。确认 ALCOM 能打开，并能识别 **Unity `2022.3.22f1` 国际版**。若没识别，先在 Unity Hub 的 Installs 中用 Locate 选择正确的 `Editor\Unity.exe`，再重启 ALCOM 检查；仍找不到就报告具体卡点，不用 `f1c1` 顶替。若没有已安装的 Unity，只报告 ALCOM 安装结果和未验证的编辑器识别。
+3. 安装验收到这里结束。不为测试去创建或迁移现有项目、更新 SDK、改 VPM 源或安装 MCP；仅在用户另有要求时继续。
+
+## 流程五:其他 VRChat 工具链（按需）
+
+详见 [VRChat 工具链文档](https://github.com/wuhutakeoffyoo/2022.3.22f1/blob/main/docs/03-vrchat-toolchain.md)。VRC SDK 3.10.6 的 VRCD 镜像与 CoplayDev/unity-mcp 接入都不是 ALCOM 安装的必需步骤。
 
 ## 许可证
 
