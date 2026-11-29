@@ -31,10 +31,11 @@ function Find-UnityEditor {
         }
     }
     # 排除 c1 中国定制版(ProductName/版本串带 c 后缀)与空壳目录
-    $valid = $candidates | ForEach-Object {
+    # 始终保留数组,避免仅有一个结果时 $valid[0] 变成路径首字符
+    $valid = @($candidates | ForEach-Object {
         $vi = (Get-Item (Join-Path $_ "Unity.exe") -ErrorAction SilentlyContinue).VersionInfo
         if ($vi -and $vi.ProductVersion -match '^(20\d\d\.\d\.\d+[abfp]\d+)$' -and $vi.ProductName -notmatch 'c\d+$') { $_ }
-    } | Select-Object -Unique
+    } | Select-Object -Unique)
     if (-not $valid) {
         throw "未找到官方 f1 版 Unity 编辑器(已排除 c1 定制版与空目录)。用 -EditorPath 显式指定,或先按 docs/01-install.md 安装官方版。"
     }

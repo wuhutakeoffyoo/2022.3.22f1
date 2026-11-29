@@ -94,7 +94,7 @@ Unity 的 NSIS 安装包可用 7-Zip 直接解出完整编辑器,文件与安装
 # 产物: Editor\Unity.exe 等(约 4GB),无需管理员权限
 ```
 
-差异:7z 方式不写卸载注册表项、不创建开始菜单快捷方式——对运行无影响,编辑器可直接启动。缺点:Unity Hub 的 Installs 列表不会自动出现该编辑器,需手动 **Locate** 指向 `Editor` 上级目录。
+差异:7z 方式不写卸载注册表项、不创建开始菜单快捷方式——对运行无影响,编辑器可直接启动。缺点:Unity Hub 的 Installs 列表不会自动出现该编辑器,需手动 **Locate**，选择解压目录内的 `Editor\Unity.exe`。
 
 ### 安装后验证
 
@@ -110,9 +110,9 @@ Unity 的 NSIS 安装包可用 7-Zip 直接解出完整编辑器,文件与安装
   Start-Process 'shell:AppsFolder\UnityTechnologies.UnityHub_2vrhnee42bhxm!UnityHub'
   ```
   (AppId 从 `Get-AppxPackageManifest (Get-AppxPackage *UnityHub*)` 查询,MSIX 包的 Id 是 `UnityHub` 而非 `App`)
-- **注册编辑器**:Hub → Installs → **Locate**,指向编辑器上级目录(含 `Editor\` 的那层)
+- **注册编辑器**:Hub → Installs → **Locate**，在文件对话框中选择 `Editor\Unity.exe`（例如 `C:\Unity\2022.3.22f1\Editor\Unity.exe`）
 - **许可证(必须人工登录)**:无 license 时编辑器弹窗只有 Exit,登录入口在 Hub。登录 Unity 账号后 Personal 许可证自动激活
-- **识别陷阱**:Hub 可能扫描到失败安装留下的空目录;另外机器上如装有 `Unity 2022.3.22f1c1`(中国定制版),Locate 时注意选 f1 目录
+- **识别陷阱**:Hub 可能扫描到失败安装留下的空目录;另外机器上如装有 `Unity 2022.3.22f1c1`(中国定制版),Locate 时注意选择国际版 f1 的 `Unity.exe`
 
 ## 五、常见问题
 
