@@ -54,7 +54,7 @@ Start-Process -FilePath .\UnitySetup64-2022.3.22f1.exe -ArgumentList '/S' -Verb 
 7z x UnitySetup64-2022.3.22f1.exe -o"C:\Unity\2022.3.22f1"
 ```
 
-差异:无卸载注册表项与快捷方式(运行无影响);Unity Hub 需手动 Locate。
+差异:无卸载注册表项与快捷方式(运行无影响);在 Unity Hub → Installs → **Locate** 中选择解压目录内的 `Editor\Unity.exe`（例如 `C:\Unity\2022.3.22f1\Editor\Unity.exe`），不是目录。
 
 ## 流程三:汉化
 
@@ -63,6 +63,8 @@ Start-Process -FilePath .\UnitySetup64-2022.3.22f1.exe -ArgumentList '/S' -Verb 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/localize_unity.ps1
 ```
+
+如果编辑器解压到了自定义目录且脚本未自动找到它，传入 `-EditorPath 'C:\Unity\2022.3.22f1\Editor'`。此参数填的是 `Unity.exe` 所在目录，与 Hub 的 Locate 不同。
 
 手动等价步骤:
 
